@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  CALCULADORA RULA (Rapid Upper Limb Assessment — McAtamney & Corlett, 1993)
+  -----------------------------------------------------------------------------
+  Autoria:       Prof. Thiago Moreno (Thiago Flavio Arjona Moreno)
+  Finalidade:    Ferramenta Educacional Gratuita para aulas de Ergonomia e SST
+  Licença:       Uso Gratuito para fins educacionais (vedada comercialização)
+  Instagram:     https://www.instagram.com/thiagomorenosst/
+  LinkedIn:      https://www.linkedin.com/in/thiagomoreno/
+  GitHub:        https://github.com/ThiagoArjonaMoreno
+  =============================================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora RULA Didática | Prof. Thiago Moreno — Ergonomia &amp; SST</title>
+
+  <!-- Metadados de Autoria e Rastreabilidade -->
+  <meta name="author" content="Prof. Thiago Moreno (Thiago Flavio Arjona Moreno)" />
+  <meta name="copyright" content="© Prof. Thiago Moreno - Ferramenta Educacional Gratuita" />
+  <meta name="description" content="Calculadora completa, gratuita e didática do método RULA (McAtamney & Corlett, 1993) com avaliação bilateral, ilustrações SVG orientativas, memorial de cálculo e relatório em PDF." />
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Calculadora RULA Didática — Prof. Thiago Moreno" />
+  <meta property="og:description" content="Ferramenta educacional gratuita para avaliação ergonômica pelo método RULA com ilustrações SVG, tabelas oficiais e relatório em PDF." />
+
+  <!-- Dados Estruturados Schema.org (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalApplication",
+    "name": "Calculadora RULA Didática",
+    "description": "Aplicação web gratuita e autocontida para cálculo do método ergonômico RULA (Rapid Upper Limb Assessment — McAtamney & Corlett, 1993) com avaliação bilateral, SVGs orientativos, memorial de cálculo e relatório imprimível.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web Browser",
+    "inLanguage": "pt-BR",
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Thiago Flavio Arjona Moreno",
+      "alternateName": "Prof. Thiago Moreno",
+      "sameAs": [
+        "https://www.instagram.com/thiagomorenosst/",
+        "https://www.linkedin.com/in/thiagomoreno/",
+        "https://github.com/ThiagoArjonaMoreno"
+      ]
+    }
+  }
+  </script>
+
+  <!-- Fonte Inter (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================================================
+       ESTILOS PERSONALIZADOS — Calculadora RULA | Prof. Thiago Moreno
+       Paleta Ergonomia: Amarelo Âmbar (#F59E0B / #EAB308), Cinza (#F3F4F6 / #4B5563), Preto (#111827)
+       ========================================================================= */
+    :root {
+      --ergo-amber: #F59E0B;
+      --ergo-amber-dark: #D97706;
+      --ergo-black: #111827;
+      --ergo-slate: #4B5563;
+      --ergo-bg: #F3F4F6;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--ergo-bg);
+      color: #1F2937;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Cards clicáveis de postura */
+    .posture-card {
+      transition: all 0.18s ease-in-out;
+      border: 2px solid #E5E7EB;
+      background-color: #FFFFFF;
+      cursor: pointer;
+    }
+    .posture-card:hover {
+      border-color: #FCD34D;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.06);
+    }
+    .posture-card.selected {
+      border-color: #F59E0B;
+      background-color: #FFFBEB;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+    }
+    .posture-card.selected .score-pill {
+      background-color: #111827;
+      color: #FBBF24;
+    }
+
+    /* Destaques das tabelas no memorial */
+    .table-cell-highlight {
+      background-color: #F59E0B !important;
+      color: #111827 !important;
+      font-weight: 800 !important;
+      box-shadow: inset 0 0 0 2px #111827;
+    }
+    .table-axis-highlight {
+      background-color: #FEF3C7 !important;
+      color: #92400E !important;
+      font-weight: 700 !important;
+    }
+
+    /* Marca d'água exclusiva para impressão */
+    .print-watermark {
+      display: none;
+    }
+
+    /* Otimização para Impressão / PDF (A4) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 11px;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-watermark {
+        display: block !important;
+        position: fixed;
+        bottom: 18px;
+        right: 18px;
+        font-size: 10px;
+        color: #9CA3AF;
+        opacity: 0.7;
+        transform: rotate(-0deg);
+        z-index: 9999;
+        border: 1px solid #E5E7EB;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.9);
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #D1D5DB !important;
+        break-inside: avoid;
+      }
+      #printReportSection {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col" data-author="Prof. Thiago Moreno" data-license="Free Educational Use">
+
+  <!-- =======================================================================
+       CABEÇALHO PRINCIPAL (COMPACTO E PROFISSIONAL)
+       ======================================================================= -->
+  <header class="bg-gray-900 text-white border-b-4 border-amber-500 shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Logo SVG Minimalista -->
+        <div class="w-11 h-11 rounded-xl bg-amber-500 text-gray-900 flex items-center justify-center font-extrabold text-lg shadow-inner shrink-0" aria-hidden="true">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-author="Prof. Thiago Moreno">
+            <circle cx="12" cy="4.5" r="2.2"></circle>
+            <path d="M12 7v6.5"></path>
+            <path d="M12 9l4.5-2 2.5 3.5"></path>
+            <path d="M12 13.5l-2.5 6"></path>
+            <path d="M12 13.5l2.5 6"></path>
+            <path d="M16.5 7l-1.5 2.5" stroke-dasharray="2 2"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Calculadora RULA</h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+              Ferramenta Gratuita • Aulas do Prof. Thiago Moreno
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 mt-0.5">
+            Rapid Upper Limb Assessment — McAtamney &amp; Corlett (1993) • Avaliação Bilateral Didática
+          </p>
+        </div>
+      </div>
+
+      <!-- Ações Rápidas no Topo -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnOpenMemorial" type="button" class="px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-amber-400 border border-gray-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+          Ver Memorial de Cálculo
+        </button>
+        <button id="btnPrintPdf" type="button" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-gray-900 text-xs sm:text-sm font-bold transition shadow flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          Gerar Relatório em PDF / Imprimir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       CONTEÚDO PRINCIPAL (OCULTO APENAS NA IMPRESSÃO A4 LIMPA)
+       ======================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5 no-print">
+
+    <!-- Barra de Identificação da Avaliação -->
+    <section class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500">Identificação da Avaliação Ergonômica</h2>
+        <button id="btnResetAll" type="button" class="text-xs font-medium text-gray-500 hover:text-red-600 transition">Limpar tudo</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label for="metaWorker" class="block text-xs font-semibold text-gray-700 mb-1">Nome do Avaliado / Trabalhador</label>
+          <input id="metaWorker" type="text" placeholder="Ex.: João Silva" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+        </div>
+        <div>
+          <label for="metaSector" class="block text-xs font-semibold text-gray-700 mb-1">Setor / Atividade Analisada</label>
+          <input id="metaSector" type="text" placeholder="Ex.: Linha de Montagem / Embalagem" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+        </div>
+        <div>
+          <label for="metaDate" class="block text-xs font-semibold text-gray-700 mb-1">Data da Avaliação</label>
+          <input id="metaDate" type="date" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+        </div>
+        <div>
+          <label for="metaNotes" class="block text-xs font-semibold text-gray-700 mb-1">Observações Rápidas</label>
+          <input id="metaNotes" type="text" placeholder="Ex.: Ciclo de 40s, tarefa repetitiva" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Painel Superior Fixo (Sticky) com Escores em Tempo Real -->
+    <section class="sticky top-2 z-30 bg-gray-900/95 backdrop-blur text-white rounded-2xl shadow-lg border border-gray-700 p-3 sm:p-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Seletor de Lado -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-gray-800 p-1 border border-gray-700" role="tablist" aria-label="Selecionar lado corporal">
+            <button id="tabRight" type="button" role="tab" aria-selected="true" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-500 text-gray-900">
+              Lado Direito
+            </button>
+            <button id="tabLeft" type="button" role="tab" aria-selected="false" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-gray-300 hover:text-white">
+              Lado Esquerdo
+            </button>
+          </div>
+          <button id="btnCopySide" type="button" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-600 text-xs font-medium transition flex items-center gap-1.5" title="Copiar todos os ajustes do lado atual para o outro lado">
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            Copiar para <span id="copyTargetLabel">Esquerdo</span>
+          </button>
+        </div>
+
+        <!-- Placar Bilateral em Tempo Real -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+          <div class="bg-gray-800/90 border border-gray-700 rounded-xl px-3 py-1.5 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">Direito</div>
+            <div class="flex items-center justify-center gap-1.5">
+              <span id="liveScoreRight" class="text-xl font-extrabold text-white">1</span>
+              <span id="liveBadgeRight" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">N1</span>
+            </div>
+          </div>
+          <div class="bg-gray-800/90 border border-gray-700 rounded-xl px-3 py-1.5 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">Esquerdo</div>
+            <div class="flex items-center justify-center gap-1.5">
+              <span id="liveScoreLeft" class="text-xl font-extrabold text-white">1</span>
+              <span id="liveBadgeLeft" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">N1</span>
+            </div>
+          </div>
+          <div class="bg-gray-800/90 border border-amber-500/50 rounded-xl px-3 py-1.5 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-amber-300 font-semibold">Maior Risco</div>
+            <div class="flex items-center justify-center gap-1.5">
+              <span id="liveWorstScore" class="text-xl font-extrabold text-amber-400">1</span>
+              <span id="liveWorstSide" class="text-[10px] font-semibold text-gray-300">(Simétrico)</span>
+            </div>
+          </div>
+          <div id="liveActionBox" class="rounded-xl px-3 py-1.5 text-center flex flex-col justify-center bg-emerald-600 text-white">
+            <div class="text-[10px] uppercase tracking-wider font-semibold opacity-90">Nível de Ação</div>
+            <div id="liveActionText" class="text-xs sm:text-sm font-extrabold">Nível 1 • Aceitável</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mensagem de feedback discreta (sem alert()) -->
+    <div id="toastMsg" class="hidden fixed bottom-5 right-5 z-50 bg-gray-900 text-amber-300 border border-amber-500 px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold"></div>
+
+    <!-- Layout em Duas Colunas: Grupo A e Grupo B -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+      <!-- =================================================================
+           COLUNA ESQUERDA: GRUPO A (Braço, Antebraço, Punho e Giro)
+           ================================================================= -->
+      <section class="xl:col-span-7 space-y-5">
+        <div class="flex items-center justify-between bg-amber-500 text-gray-900 rounded-xl px-4 py-2.5 shadow-sm">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold">GRUPO A — Membro Superior (<span class="active-side-label">Lado Direito</span>)</h2>
+            <p class="text-xs font-medium opacity-90">Selecione as posturas observadas e os modificadores aplicáveis.</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-[10px] uppercase font-bold block opacity-80">Escore Postural A</span>
+            <span id="badgeScoreA" class="text-xl font-black">1</span>
+          </div>
+        </div>
+
+        <!-- 1. BRAÇO (Upper Arm) -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gray-900 text-amber-400 text-xs font-bold inline-flex items-center justify-center">1</span>
+              Braço (Ombro / Úmero)
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Pontuação: <span id="valUpperArm">1</span></span>
+          </div>
+          <div id="gridUpperArm" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          <div class="mt-3 pt-3 border-t border-gray-100 flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-amber-50 text-xs font-medium cursor-pointer">
+              <input type="checkbox" id="modShoulderRaised" class="accent-amber-500 w-4 h-4" />
+              Ombro elevado <strong>(+1)</strong>
+            </label>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-amber-50 text-xs font-medium cursor-pointer">
+              <input type="checkbox" id="modArmAbducted" class="accent-amber-500 w-4 h-4" />
+              Braço abduzido <strong>(+1)</strong>
+            </label>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-amber-50 text-xs font-medium cursor-pointer">
+              <input type="checkbox" id="modArmSupported" class="accent-amber-500 w-4 h-4" />
+              Braço apoiado/suportado <strong>(-1)</strong>
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. ANTEBRAÇO (Lower Arm) -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gray-900 text-amber-400 text-xs font-bold inline-flex items-center justify-center">2</span>
+              Antebraço (Cotovelo)
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Pontuação: <span id="valLowerArm">1</span></span>
+          </div>
+          <div id="gridLowerArm" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div class="mt-3 pt-3 border-t border-gray-100">
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-amber-50 text-xs font-medium cursor-pointer">
+              <input type="checkbox" id="modMidline" class="accent-amber-500 w-4 h-4" />
+              Trabalhando através da linha média ou para fora do corpo <strong>(+1)</strong>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. PUNHO (Wrist) & 4. GIRO DO PUNHO (Wrist Twist) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-8 bg-white rounded-2xl border border-gray-200 shadow-sm p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-gray-900 text-amber-400 text-xs font-bold inline-flex items-center justify-center">3</span>
+                Punho (Flexão/Extensão)
+              </h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Pts: <span id="valWrist">1</span></span>
+            </div>
+            <div id="gridWrist" class="grid grid-cols-3 gap-2.5"></div>
+            <div class="mt-3 pt-3 border-t border-gray-100">
+              <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-amber-50 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="modWristBent" class="accent-amber-500 w-4 h-4" />
+                Desvio radial ou ulnar <strong>(+1)</strong>
+              </label>
+            </div>
+          </div>
+
+          <div class="md:col-span-4 bg-white rounded-2xl border border-gray-200 shadow-sm p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-gray-900 text-amber-400 text-xs font-bold inline-flex items-center justify-center">4</span>
+                Giro do Punho
+              </h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Pts: <span id="valWristTwist">1</span></span>
+            </div>
+            <div id="gridWristTwist" class="grid grid-cols-2 md:grid-cols-1 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Atividade Muscular & Carga/Força — Grupo A -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-gray-900 mb-3">Atividade Muscular e Carga/Força — Grupo A</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 cursor-pointer">
+                <input type="checkbox" id="muscleA" class="accent-amber-500 w-4 h-4 mt-0.5" />
+                <span class="text-xs text-gray-700 leading-relaxed">
+                  <strong class="text-gray-900 block">Atividade Muscular (+1)</strong>
+                  Postura mantida estática por mais de 1 minuto ou ação repetitiva (&gt;4 vezes/minuto).
+                </span>
+              </label>
+            </div>
+            <div>
+              <label for="forceA" class="block text-xs font-bold text-gray-900 mb-1.5">Carga / Força (Grupo A)</label>
+              <select id="forceA" class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="0">0 — &lt; 2 kg (intermitente)</option>
+                <option value="1">1 — 2 a 10 kg (intermitente)</option>
+                <option value="2">2 — 2 a 10 kg (estático/repetitivo) ou &gt;10 kg (intermitente)</option>
+                <option value="3">3 — &gt; 10 kg (estático/repetitivo) ou choques/força brusca</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           COLUNA DIREITA: GRUPO B (Pescoço, Tronco e Pernas)
+           ================================================================= -->
+      <section class="xl:col-span-5 space-y-5">
+        <div class="flex items-center justify-between bg-gray-900 text-white rounded-xl px-4 py-2.5 shadow-sm border-l-4 border-amber-500">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold">GRUPO B — Pescoço, Tronco e Pernas</h2>
+            <p class="text-xs text-gray-300">Eixo central (<span class="active-side-label">Lado Direito</span>).</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-[10px] uppercase font-bold block text-amber-400">Escore Postural B</span>
+            <span id="badgeScoreB" class="text-xl font-black text-white">1</span>
+          </div>
+        </div>
+
+        <!-- 5. PESCOÇO (Neck) -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gray-900 text-amber-400 text-xs font-bold inline-flex items-center justify-center">5</span>
+              Pescoço (Coluna Cervical)
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Pontuação: <span id="valNeck">1</span></span>
+          </div>
+          <div id="gridNeck" class="grid grid-cols-2 gap-2.5"></div>
+          <div class="mt-3 pt-3 border-t border-gray-100 flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-amber-50 text-xs font-medium cursor-pointer">
+              <input type="checkbox" id="modNeckTwist" class="accent-amber-500 w-4 h-4" />
+              Rotação <strong>(+1)</strong>
+            </label>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-amber-50 text-xs font-medium cursor-pointer">
+              <input type="checkbox" id="modNeckSide" class="accent-amber-500 w-4 h-4" />
+              Inclinação lateral <strong>(+1)</strong>
+            </label>
+          </div>
+        </div>
+
+        <!-- 6. TRONCO (Trunk) -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gray-900 text-amber-400 text-xs font-bold inline-flex items-center justify-center">6</span>
+              Tronco (Coluna Lombar/Torácica)
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Pontuação: <span id="valTrunk">1</span></span>
+          </div>
+          <div id="gridTrunk" class="grid grid-cols-2 gap-2.5"></div>
+          <div class="mt-3 pt-3 border-t border-gray-100 flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-amber-50 text-xs font-medium cursor-pointer">
+              <input type="checkbox" id="modTrunkTwist" class="accent-amber-500 w-4 h-4" />
+              Rotação <strong>(+1)</strong>
+            </label>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-amber-50 text-xs font-medium cursor-pointer">
+              <input type="checkbox" id="modTrunkSide" class="accent-amber-500 w-4 h-4" />
+              Inclinação lateral <strong>(+1)</strong>
+            </label>
+          </div>
+        </div>
+
+        <!-- 7. PERNAS (Legs) -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gray-900 text-amber-400 text-xs font-bold inline-flex items-center justify-center">7</span>
+              Pernas (Base de Apoio)
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Pontuação: <span id="valLegs">1</span></span>
+          </div>
+          <div id="gridLegs" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Atividade Muscular & Carga/Força — Grupo B -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-gray-900 mb-3">Atividade Muscular e Carga/Força — Grupo B</h3>
+          <div class="space-y-3">
+            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 cursor-pointer">
+              <input type="checkbox" id="muscleB" class="accent-amber-500 w-4 h-4 mt-0.5" />
+              <span class="text-xs text-gray-700 leading-relaxed">
+                <strong class="text-gray-900 block">Atividade Muscular (+1)</strong>
+                Postura estática &gt;1 minuto ou repetitiva &gt;4 vezes/minuto.
+              </span>
+            </label>
+            <div>
+              <label for="forceB" class="block text-xs font-bold text-gray-900 mb-1.5">Carga / Força (Grupo B)</label>
+              <select id="forceB" class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="0">0 — &lt; 2 kg (intermitente)</option>
+                <option value="1">1 — 2 a 10 kg (intermitente)</option>
+                <option value="2">2 — 2 a 10 kg (estático/repetitivo) ou &gt;10 kg (intermitente)</option>
+                <option value="3">3 — &gt; 10 kg (estático/repetitivo) ou choques/força brusca</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       MODAL DO MEMORIAL DE CÁLCULO (TABELAS A, B E C DESTACADAS)
+       ======================================================================= -->
+  <div id="memorialModal" class="fixed inset-0 z-50 hidden bg-gray-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 no-print" role="dialog" aria-modal="true" aria-labelledby="memorialTitle">
+    <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="bg-gray-900 text-white px-5 py-4 flex items-center justify-between border-b-4 border-amber-500">
+        <div>
+          <h2 id="memorialTitle" class="text-base sm:text-lg font-extrabold">Memorial de Cálculo RULA (Passo a Passo)</h2>
+          <p class="text-xs text-gray-300">Matrizes oficiais de McAtamney &amp; Corlett (1993) com células cruzadas destacadas.</p>
+        </div>
+        <button id="btnCloseMemorial" type="button" class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-white flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-6" id="memorialBody">
+        <!-- Preenchido dinamicamente via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       ÁREA EXCLUSIVA PARA RELATÓRIO EM PDF / IMPRESSÃO (A4)
+       ======================================================================= -->
+  <section id="printReportSection" class="hidden print-only max-w-4xl mx-auto p-2">
+    <!-- Preenchido dinamicamente antes da impressão -->
+  </section>
+
+  <!-- Marca d'água discreta para PDF -->
+  <div class="print-watermark">
+    Uso Gratuito • Prof. Thiago Moreno • @thiagomorenosst
+  </div>
+
+  <!-- =======================================================================
+       RODAPÉ COM RASTREABILIDADE AUTORAL
+       ======================================================================= -->
+  <footer class="bg-gray-900 text-gray-300 border-t border-gray-800 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-white">Ferramenta Educacional Gratuita — Aulas do Prof. Thiago Moreno</p>
+        <p class="text-gray-400 mt-0.5">Referência científica: McAtamney, L., &amp; Corlett, E. N. (1993). <em>RULA: a survey method for the investigation of work-related upper limb disorders</em>. Applied Ergonomics.</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://www.instagram.com/thiagomorenosst/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition font-medium">Instagram</a>
+        <a href="https://www.linkedin.com/in/thiagomoreno/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition font-medium">LinkedIn</a>
+        <a href="https://github.com/ThiagoArjonaMoreno" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition font-medium">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       LÓGICA JAVASCRIPT — MATRIZES OFICIAIS RULA, SVGs E RASTREABILIDADE
+       ======================================================================= -->
+  <script>
+    /**
+     * Assinatura de Autoria e Rastreabilidade (imutável em tempo de execução)
+     */
+    const AUTHOR_METADATA = Object.freeze({
+      author: "Prof. Thiago Moreno (Thiago Flavio Arjona Moreno)",
+      project: "Calculadora RULA Didática (McAtamney & Corlett, 1993)",
+      license: "Uso Educacional Gratuito — Vedada comercialização sem autorização",
+      social: {
+        instagram: "https://www.instagram.com/thiagomorenosst/",
+        linkedin: "https://www.linkedin.com/in/thiagomoreno/",
+        github: "https://github.com/ThiagoArjonaMoreno"
+      }
+    });
+
+    console.info(
+      `%c ${AUTHOR_METADATA.project} %c ${AUTHOR_METADATA.author} | ${AUTHOR_METADATA.license} `,
+      "background:#111827;color:#F59E0B;font-weight:bold;padding:3px 6px;border-radius:4px 0 0 4px;",
+      "background:#F59E0B;color:#111827;font-weight:bold;padding:3px 6px;border-radius:0 4px 4px 0;"
+    );
+
+    /* =======================================================================
+       TABELAS OFICIAIS RULA (McAtamney & Corlett, 1993)
+       ======================================================================= */
+
+    // TABELA A: [upperArm (0..5)][lowerArm (0..2)][wrist (0..3)][wristTwist (0..1)]
+    const TABLE_A = [
+      // Braço 1
+      [
+        [[1,2],[2,2],[2,3],[3,3]], // Antebraço 1
+        [[2,2],[2,2],[3,3],[3,3]], // Antebraço 2
+        [[2,3],[3,3],[3,3],[4,4]]  // Antebraço 3
+      ],
+      // Braço 2
+      [
+        [[2,3],[3,3],[3,4],[4,4]],
+        [[3,3],[3,3],[3,4],[4,4]],
+        [[3,4],[4,4],[4,4],[5,5]]
+      ],
+      // Braço 3
+      [
+        [[3,3],[4,4],[4,4],[5,5]],
+        [[3,4],[4,4],[4,4],[5,5]],
+        [[4,4],[4,4],[4,5],[5,5]]
+      ],
+      // Braço 4
+      [
+        [[4,4],[4,4],[4,5],[5,5]],
+        [[4,4],[4,4],[4,5],[5,5]],
+        [[4,4],[4,5],[5,5],[6,6]]
+      ],
+      // Braço 5
+      [
+        [[5,5],[5,5],[5,6],[6,7]],
+        [[5,6],[6,6],[6,7],[7,7]],
+        [[6,6],[6,7],[7,7],[7,8]]
+      ],
+      // Braço 6
+      [
+        [[7,7],[7,7],[7,8],[8,9]],
+        [[8,8],[8,8],[8,9],[9,9]],
+        [[9,9],[9,9],[9,9],[9,9]]
+      ]
+    ];
+
+    // TABELA B: [neck (0..5)][trunk (0..5)][legs (0..1)]
+    const TABLE_B = [
+      [[1,3],[2,3],[3,4],[5,5],[6,6],[7,7]], // Pescoço 1
+      [[2,3],[2,3],[4,5],[5,5],[6,7],[7,7]], // Pescoço 2
+      [[3,3],[3,4],[4,5],[5,6],[6,7],[7,7]], // Pescoço 3
+      [[5,5],[5,6],[6,7],[7,7],[7,7],[8,8]], // Pescoço 4
+      [[7,7],[7,7],[7,8],[8,8],[8,8],[8,8]], // Pescoço 5
+      [[8,8],[8,8],[8,8],[8,9],[9,9],[9,9]]  // Pescoço 6
+    ];
+
+    // TABELA C: [scoreC_idx (0..7 -> 1..8+)][scoreD_idx (0..6 -> 1..7+)]
+    const TABLE_C = [
+      [1,2,3,3,4,5,5], // C = 1
+      [2,2,3,4,4,5,5], // C = 2
+      [3,3,3,4,4,5,6], // C = 3
+      [3,3,3,4,5,6,6], // C = 4
+      [4,4,4,5,6,7,7], // C = 5
+      [4,4,5,6,6,7,7], // C = 6
+      [5,5,6,6,7,7,7], // C = 7
+      [5,5,6,7,7,7,7]  // C = 8+
+    ];
+
+    /* =======================================================================
+       ILUSTRAÇÕES VETORIAIS SVG EMBUTIDAS (DIDÁTICAS — PROF. THIAGO MORENO)
+       ======================================================================= */
+    const SVG_ICONS = {
+      upperArm: [
+        // 1: -20° a +20°
+        `<svg viewBox="0 0 80 76" class="w-16 h-16 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="40" y1="14" x2="40" y2="66" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M33 48 A28 28 0 0 1 47 48" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="40" cy="14" r="5" fill="#1F2937"/>
+          <line x1="40" y1="20" x2="40" y2="52" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="40" y1="25" x2="46" y2="49" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="40" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">20° est. / flex.</text>
+        </svg>`,
+        // 2: 20°-45° flex ou >20° est
+        `<svg viewBox="0 0 80 76" class="w-16 h-16 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="36" y1="14" x2="36" y2="64" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M36 44 A20 20 0 0 0 52 38" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="36" cy="14" r="5" fill="#1F2937"/>
+          <line x1="36" y1="20" x2="36" y2="52" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="36" y1="25" x2="54" y2="42" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="40" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">20°–45° / &gt;20°e</text>
+        </svg>`,
+        // 3: 45°-90°
+        `<svg viewBox="0 0 80 76" class="w-16 h-16 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="30" y1="14" x2="30" y2="64" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M30 46 A21 21 0 0 0 51 28" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="30" cy="14" r="5" fill="#1F2937"/>
+          <line x1="30" y1="20" x2="30" y2="52" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="30" y1="25" x2="58" y2="28" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="40" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">45°–90° flex.</text>
+        </svg>`,
+        // 4: >90°
+        `<svg viewBox="0 0 80 76" class="w-16 h-16 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="30" y1="14" x2="30" y2="64" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M30 44 A20 20 0 0 0 47 16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="30" cy="14" r="5" fill="#1F2937"/>
+          <line x1="30" y1="20" x2="30" y2="52" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="30" y1="25" x2="52" y2="11" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="40" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">&gt; 90° flex.</text>
+        </svg>`
+      ],
+      lowerArm: [
+        // 1: 60°-100°
+        `<svg viewBox="0 0 90 70" class="w-20 h-14 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="25" y1="14" x2="25" y2="44" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="25" y1="44" x2="62" y2="40" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <path d="M25 32 A12 12 0 0 0 37 42" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.8"/>
+          <circle cx="25" cy="44" r="3" fill="#111827"/>
+          <text x="46" y="62" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4B5563">60° – 100°</text>
+        </svg>`,
+        // 2: <60° ou >100°
+        `<svg viewBox="0 0 90 70" class="w-20 h-14 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="24" y1="14" x2="24" y2="44" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="24" y1="44" x2="46" y2="20" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="24" y1="44" x2="58" y2="56" stroke="#D97706" stroke-width="2.5" stroke-dasharray="3 2" stroke-linecap="round"/>
+          <circle cx="24" cy="44" r="3" fill="#111827"/>
+          <text x="46" y="66" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4B5563">&lt;60° ou &gt;100°</text>
+        </svg>`
+      ],
+      wrist: [
+        // 1: Neutro 0°
+        `<svg viewBox="0 0 70 60" class="w-14 h-12 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="12" y1="30" x2="36" y2="30" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="36" y1="30" x2="58" y2="30" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <line x1="10" y1="30" x2="62" y2="30" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="35" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">0° neutro</text>
+        </svg>`,
+        // 2: 0°-15°
+        `<svg viewBox="0 0 70 60" class="w-14 h-12 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="12" y1="30" x2="36" y2="30" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="36" y1="30" x2="58" y2="23" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <line x1="36" y1="30" x2="60" y2="30" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="35" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">0° – 15°</text>
+        </svg>`,
+        // 3: >15°
+        `<svg viewBox="0 0 70 60" class="w-14 h-12 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="12" y1="34" x2="36" y2="34" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="36" y1="34" x2="55" y2="16" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <line x1="36" y1="34" x2="60" y2="34" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="35" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">&gt; 15°</text>
+        </svg>`
+      ],
+      wristTwist: [
+        // 1: Médio
+        `<svg viewBox="0 0 60 44" class="w-12 h-10 mx-auto" data-author="Prof. Thiago Moreno">
+          <ellipse cx="30" cy="22" rx="14" ry="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+          <path d="M22 22 h16" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+        // 2: Extremo
+        `<svg viewBox="0 0 60 44" class="w-12 h-10 mx-auto" data-author="Prof. Thiago Moreno">
+          <path d="M16 26 A15 15 0 1 1 44 26" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="44,26 40,20 48,21" fill="#F59E0B"/>
+          <circle cx="30" cy="22" r="3" fill="#1F2937"/>
+        </svg>`
+      ],
+      neck: [
+        // 1: 0-10°
+        `<svg viewBox="0 0 70 68" class="w-14 h-14 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="35" y1="10" x2="35" y2="56" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <line x1="35" y1="36" x2="35" y2="56" stroke="#1F2937" stroke-width="5" stroke-linecap="round"/>
+          <line x1="35" y1="36" x2="37" y2="20" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="37" cy="15" r="5" fill="#1F2937"/>
+          <text x="35" y="65" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">0° – 10°</text>
+        </svg>`,
+        // 2: 10-20°
+        `<svg viewBox="0 0 70 68" class="w-14 h-14 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="33" y1="10" x2="33" y2="56" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <line x1="33" y1="36" x2="33" y2="56" stroke="#1F2937" stroke-width="5" stroke-linecap="round"/>
+          <line x1="33" y1="36" x2="40" y2="22" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="42" cy="17" r="5" fill="#1F2937"/>
+          <text x="35" y="65" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">10° – 20°</text>
+        </svg>`,
+        // 3: >20°
+        `<svg viewBox="0 0 70 68" class="w-14 h-14 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="28" y1="10" x2="28" y2="56" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <line x1="28" y1="36" x2="28" y2="56" stroke="#1F2937" stroke-width="5" stroke-linecap="round"/>
+          <line x1="28" y1="36" x2="46" y2="24" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="50" cy="20" r="5" fill="#1F2937"/>
+          <text x="35" y="65" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">&gt; 20° flex.</text>
+        </svg>`,
+        // 4: Extensão
+        `<svg viewBox="0 0 70 68" class="w-14 h-14 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="38" y1="10" x2="38" y2="56" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <line x1="38" y1="36" x2="38" y2="56" stroke="#1F2937" stroke-width="5" stroke-linecap="round"/>
+          <line x1="38" y1="36" x2="24" y2="22" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="20" cy="18" r="5" fill="#1F2937"/>
+          <text x="35" y="65" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">Extensão</text>
+        </svg>`
+      ],
+      trunk: [
+        // 1: 0° apoiado
+        `<svg viewBox="0 0 70 68" class="w-14 h-14 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="35" y1="10" x2="35" y2="54" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <line x1="35" y1="20" x2="35" y2="50" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="35" cy="13" r="4.5" fill="#1F2937"/>
+          <line x1="25" y1="50" x2="50" y2="50" stroke="#1F2937" stroke-width="3"/>
+          <text x="35" y="64" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">0° / apoiado</text>
+        </svg>`,
+        // 2: 0-20°
+        `<svg viewBox="0 0 70 68" class="w-14 h-14 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="30" y1="10" x2="30" y2="54" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <line x1="30" y1="50" x2="39" y2="21" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="41" cy="14" r="4.5" fill="#1F2937"/>
+          <line x1="20" y1="50" x2="50" y2="50" stroke="#1F2937" stroke-width="3"/>
+          <text x="35" y="64" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">0° – 20°</text>
+        </svg>`,
+        // 3: 20-60°
+        `<svg viewBox="0 0 70 68" class="w-14 h-14 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="26" y1="10" x2="26" y2="54" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <line x1="26" y1="50" x2="48" y2="26" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="52" cy="21" r="4.5" fill="#1F2937"/>
+          <line x1="18" y1="50" x2="48" y2="50" stroke="#1F2937" stroke-width="3"/>
+          <text x="35" y="64" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">20° – 60°</text>
+        </svg>`,
+        // 4: >60°
+        `<svg viewBox="0 0 70 68" class="w-14 h-14 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="22" y1="12" x2="22" y2="54" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <line x1="22" y1="48" x2="54" y2="40" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="59" cy="38" r="4.5" fill="#1F2937"/>
+          <line x1="16" y1="50" x2="48" y2="50" stroke="#1F2937" stroke-width="3"/>
+          <text x="35" y="64" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563">&gt; 60° flex.</text>
+        </svg>`
+      ],
+      legs: [
+        // 1: Apoiadas
+        `<svg viewBox="0 0 70 60" class="w-14 h-12 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="26" y1="12" x2="26" y2="46" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="44" y1="12" x2="44" y2="46" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="16" y1="48" x2="54" y2="48" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`,
+        // 2: Desequilibradas
+        `<svg viewBox="0 0 70 60" class="w-14 h-12 mx-auto" data-author="Prof. Thiago Moreno">
+          <line x1="28" y1="12" x2="24" y2="46" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+          <line x1="42" y1="12" x2="48" y2="34" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <line x1="16" y1="48" x2="54" y2="48" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="3 2"/>
+        </svg>`
+      ]
+    };
+
+    /* =======================================================================
+       ESTADO DA APLICAÇÃO (BILATERAL: DIREITO E ESQUERDO)
+       ======================================================================= */
+    const defaultSideState = () => ({
+      upperArm: 1,
+      shoulderRaised: false,
+      armAbducted: false,
+      armSupported: false,
+      lowerArm: 1,
+      midline: false,
+      wrist: 1,
+      wristTwist: 1,
+      wristBent: false,
+      muscleA: false,
+      forceA: 0,
+      neck: 1,
+      neckTwist: false,
+      neckSide: false,
+      trunk: 1,
+      trunkTwist: false,
+      trunkSide: false,
+      legs: 1,
+      muscleB: false,
+      forceB: 0
+    });
+
+    const state = {
+      activeSide: 'right',
+      right: defaultSideState(),
+      left: defaultSideState()
+    };
+
+    /* =======================================================================
+       CÁLCULO OFICIAL DO MÉTODO RULA
+       ======================================================================= */
+    function computeRula(s) {
+      let upperArmScore = s.upperArm + (s.shoulderRaised ? 1 : 0) + (s.armAbducted ? 1 : 0) - (s.armSupported ? 1 : 0);
+      upperArmScore = Math.max(1, Math.min(6, upperArmScore));
+
+      let lowerArmScore = s.lowerArm + (s.midline ? 1 : 0);
+      lowerArmScore = Math.max(1, Math.min(3, lowerArmScore));
+
+      let wristScore = s.wrist + (s.wristBent ? 1 : 0);
+      wristScore = Math.max(1, Math.min(4, wristScore));
+
+      const wristTwistScore = Math.max(1, Math.min(2, s.wristTwist));
+
+      const postureA = TABLE_A[upperArmScore - 1][lowerArmScore - 1][wristScore - 1][wristTwistScore - 1];
+      const muscleA = s.muscleA ? 1 : 0;
+      const forceA = Number(s.forceA) || 0;
+      const scoreC = postureA + muscleA + forceA;
+
+      let neckScore = s.neck + (s.neckTwist ? 1 : 0) + (s.neckSide ? 1 : 0);
+      neckScore = Math.max(1, Math.min(6, neckScore));
+
+      let trunkScore = s.trunk + (s.trunkTwist ? 1 : 0) + (s.trunkSide ? 1 : 0);
+      trunkScore = Math.max(1, Math.min(6, trunkScore));
+
+      const legsScore = Math.max(1, Math.min(2, s.legs));
+
+      const postureB = TABLE_B[neckScore - 1][trunkScore - 1][legsScore - 1];
+      const muscleB = s.muscleB ? 1 : 0;
+      const forceB = Number(s.forceB) || 0;
+      const scoreD = postureB + muscleB + forceB;
+
+      const idxC = Math.max(0, Math.min(7, scoreC - 1));
+      const idxD = Math.max(0, Math.min(6, scoreD - 1));
+      const finalScore = TABLE_C[idxC][idxD];
+
+      let actionLevel = 1;
+      let actionLabel = "Aceitável";
+      let actionDesc = "Postura aceitável se não mantida ou repetida por longos períodos.";
+      let badgeClass = "bg-emerald-500/20 text-emerald-300";
+      let boxClass = "bg-emerald-600 text-white";
+      let printColor = "#059669";
+
+      if (finalScore >= 3 && finalScore <= 4) {
+        actionLevel = 2;
+        actionLabel = "Investigar";
+        actionDesc = "Investigação adicional necessária; mudanças podem ser requeridas.";
+        badgeClass = "bg-amber-400/20 text-amber-300";
+        boxClass = "bg-amber-500 text-gray-900";
+        printColor = "#D97706";
+      } else if (finalScore >= 5 && finalScore <= 6) {
+        actionLevel = 3;
+        actionLabel = "Mudar em breve";
+        actionDesc = "Investigação e mudanças são necessárias em breve.";
+        badgeClass = "bg-orange-500/20 text-orange-300";
+        boxClass = "bg-orange-600 text-white";
+        printColor = "#EA580C";
+      } else if (finalScore >= 7) {
+        actionLevel = 4;
+        actionLabel = "Imediato";
+        actionDesc = "Investigação e mudanças são necessárias imediatamente.";
+        badgeClass = "bg-red-500/20 text-red-300";
+        boxClass = "bg-red-600 text-white";
+        printColor = "#DC2626";
+      }
+
+      return {
+        upperArmScore, lowerArmScore, wristScore, wristTwistScore,
+        postureA, muscleA, forceA, scoreC,
+        neckScore, trunkScore, legsScore,
+        postureB, muscleB, forceB, scoreD,
+        finalScore, actionLevel, actionLabel, actionDesc,
+        badgeClass, boxClass, printColor, idxC, idxD
+      };
+    }
+
+    /* =======================================================================
+       RENDERIZAÇÃO DOS CARDS CLICÁVEIS COM SVG
+       ======================================================================= */
+    const OPTION_DEFS = {
+      upperArm: [
+        { val: 1, title: "-20° a +20°", sub: "Braço junto ao corpo", svg: SVG_ICONS.upperArm[0] },
+        { val: 2, title: "20°–45° / >20° est.", sub: "Flexão leve ou extensão", svg: SVG_ICONS.upperArm[1] },
+        { val: 3, title: "45° – 90°", sub: "Flexão moderada", svg: SVG_ICONS.upperArm[2] },
+        { val: 4, title: "> 90°", sub: "Acima do ombro", svg: SVG_ICONS.upperArm[3] }
+      ],
+      lowerArm: [
+        { val: 1, title: "60° – 100°", sub: "Faixa neutra de cotovelo", svg: SVG_ICONS.lowerArm[0] },
+        { val: 2, title: "< 60° ou > 100°", sub: "Muito dobrado ou estendido", svg: SVG_ICONS.lowerArm[1] }
+      ],
+      wrist: [
+        { val: 1, title: "0° (Neutro)", sub: "Sem flexão", svg: SVG_ICONS.wrist[0] },
+        { val: 2, title: "0° – 15°", sub: "Leve flex./ext.", svg: SVG_ICONS.wrist[1] },
+        { val: 3, title: "> 15°", sub: "Acentuada", svg: SVG_ICONS.wrist[2] }
+      ],
+      wristTwist: [
+        { val: 1, title: "Faixa média", sub: "Giro neutro", svg: SVG_ICONS.wristTwist[0] },
+        { val: 2, title: "Extremo", sub: "No/perto do limite", svg: SVG_ICONS.wristTwist[1] }
+      ],
+      neck: [
+        { val: 1, title: "0° – 10°", sub: "Flexão mínima", svg: SVG_ICONS.neck[0] },
+        { val: 2, title: "10° – 20°", sub: "Flexão leve", svg: SVG_ICONS.neck[1] },
+        { val: 3, title: "> 20°", sub: "Flexão acentuada", svg: SVG_ICONS.neck[2] },
+        { val: 4, title: "Extensão", sub: "Cabeça para trás", svg: SVG_ICONS.neck[3] }
+      ],
+      trunk: [
+        { val: 1, title: "0° / Apoiado", sub: "Sentado com apoio", svg: SVG_ICONS.trunk[0] },
+        { val: 2, title: "0° – 20°", sub: "Flexão leve", svg: SVG_ICONS.trunk[1] },
+        { val: 3, title: "20° – 60°", sub: "Flexão moderada", svg: SVG_ICONS.trunk[2] },
+        { val: 4, title: "> 60°", sub: "Flexão acentuada", svg: SVG_ICONS.trunk[3] }
+      ],
+      legs: [
+        { val: 1, title: "Apoiadas", sub: "Pés firmes e equilibrados", svg: SVG_ICONS.legs[0] },
+        { val: 2, title: "Sem apoio", sub: "Desequilibrado / pendurado", svg: SVG_ICONS.legs[1] }
+      ]
+    };
+
+    function renderGrid(containerId, field) {
+      const container = document.getElementById(containerId);
+      const currentVal = state[state.activeSide][field];
+      container.innerHTML = OPTION_DEFS[field].map(opt => `
+        <button type="button" data-field="${field}" data-val="${opt.val}"
+          class="posture-card rounded-xl p-2.5 text-center flex flex-col items-center justify-between ${currentVal === opt.val ? 'selected' : ''}">
+          <span class="score-pill self-end text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">+${opt.val}</span>
+          ${opt.svg}
+          <div class="mt-1">
+            <div class="text-xs font-bold text-gray-900">${opt.title}</div>
+            <div class="text-[10px] text-gray-500 leading-tight mt-0.5">${opt.sub}</div>
+          </div>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state[state.activeSide][field] = Number(btn.dataset.val);
+          updateUI();
+        });
+      });
+    }
+
+    function syncControlsFromState() {
+      const s = state[state.activeSide];
+      document.getElementById('modShoulderRaised').checked = s.shoulderRaised;
+      document.getElementById('modArmAbducted').checked = s.armAbducted;
+      document.getElementById('modArmSupported').checked = s.armSupported;
+      document.getElementById('modMidline').checked = s.midline;
+      document.getElementById('modWristBent').checked = s.wristBent;
+      document.getElementById('muscleA').checked = s.muscleA;
+      document.getElementById('forceA').value = String(s.forceA);
+
+      document.getElementById('modNeckTwist').checked = s.neckTwist;
+      document.getElementById('modNeckSide').checked = s.neckSide;
+      document.getElementById('modTrunkTwist').checked = s.trunkTwist;
+      document.getElementById('modTrunkSide').checked = s.trunkSide;
+      document.getElementById('muscleB').checked = s.muscleB;
+      document.getElementById('forceB').value = String(s.forceB);
+    }
+
+    function updateUI() {
+      // Atualiza abas
+      const isRight = state.activeSide === 'right';
+      const tabRight = document.getElementById('tabRight');
+      const tabLeft = document.getElementById('tabLeft');
+      tabRight.className = `px-4 py-1.5 rounded-lg text-xs sm:text-sm transition ${isRight ? 'bg-amber-500 text-gray-900 font-bold' : 'text-gray-300 hover:text-white font-semibold'}`;
+      tabLeft.className = `px-4 py-1.5 rounded-lg text-xs sm:text-sm transition ${!isRight ? 'bg-amber-500 text-gray-900 font-bold' : 'text-gray-300 hover:text-white font-semibold'}`;
+      tabRight.setAttribute('aria-selected', String(isRight));
+      tabLeft.setAttribute('aria-selected', String(!isRight));
+
+      document.getElementById('copyTargetLabel').textContent = isRight ? 'Esquerdo' : 'Direito';
+      document.querySelectorAll('.active-side-label').forEach(el => {
+        el.textContent = isRight ? 'Lado Direito' : 'Lado Esquerdo';
+      });
+
+      // Renderiza grades SVG
+      renderGrid('gridUpperArm', 'upperArm');
+      renderGrid('gridLowerArm', 'lowerArm');
+      renderGrid('gridWrist', 'wrist');
+      renderGrid('gridWristTwist', 'wristTwist');
+      renderGrid('gridNeck', 'neck');
+      renderGrid('gridTrunk', 'trunk');
+      renderGrid('gridLegs', 'legs');
+
+      syncControlsFromState();
+
+      // Calcula ambos os lados
+      const resR = computeRula(state.right);
+      const resL = computeRula(state.left);
+      const resActive = isRight ? resR : resL;
+
+      // Atualiza badges individuais do lado ativo
+      document.getElementById('valUpperArm').textContent = resActive.upperArmScore;
+      document.getElementById('valLowerArm').textContent = resActive.lowerArmScore;
+      document.getElementById('valWrist').textContent = resActive.wristScore;
+      document.getElementById('valWristTwist').textContent = resActive.wristTwistScore;
+      document.getElementById('badgeScoreA').textContent = resActive.postureA;
+
+      document.getElementById('valNeck').textContent = resActive.neckScore;
+      document.getElementById('valTrunk').textContent = resActive.trunkScore;
+      document.getElementById('valLegs').textContent = resActive.legsScore;
+      document.getElementById('badgeScoreB').textContent = resActive.postureB;
+
+      // Atualiza placar sticky
+      document.getElementById('liveScoreRight').textContent = resR.finalScore;
+      document.getElementById('liveBadgeRight').textContent = `N${resR.actionLevel}`;
+      document.getElementById('liveBadgeRight').className = `text-[10px] font-bold px-1.5 py-0.5 rounded ${resR.badgeClass}`;
+
+      document.getElementById('liveScoreLeft').textContent = resL.finalScore;
+      document.getElementById('liveBadgeLeft').textContent = `N${resL.actionLevel}`;
+      document.getElementById('liveBadgeLeft').className = `text-[10px] font-bold px-1.5 py-0.5 rounded ${resL.badgeClass}`;
+
+      const worst = resR.finalScore >= resL.finalScore ? resR : resL;
+      const worstSide = resR.finalScore === resL.finalScore ? '(Simétrico)' : (resR.finalScore > resL.finalScore ? '(Direito)' : '(Esquerdo)');
+
+      document.getElementById('liveWorstScore').textContent = worst.finalScore;
+      document.getElementById('liveWorstSide').textContent = worstSide;
+      const actionBox = document.getElementById('liveActionBox');
+      actionBox.className = `rounded-xl px-3 py-1.5 text-center flex flex-col justify-center ${worst.boxClass}`;
+      document.getElementById('liveActionText').textContent = `Nível ${worst.actionLevel} • ${worst.actionLabel}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    /* =======================================================================
+       MEMORIAL DE CÁLCULO DIDÁTICO (MODAL)
+       ======================================================================= */
+    function buildTableCHtml(res, title) {
+      let html = `<div class="border border-gray-200 rounded-xl p-3 bg-gray-50">
+        <h4 class="text-xs font-extrabold text-gray-900 mb-2">${title} — Tabela C (Escore C: ${res.scoreC} × Escore D: ${res.scoreD} = <span class="text-amber-600">${res.finalScore}</span>)</h4>
+        <div class="overflow-x-auto">
+          <table class="w-full text-[11px] border-collapse text-center bg-white">
+            <thead>
+              <tr class="bg-gray-900 text-white">
+                <th class="border border-gray-300 p-1">C \\ D</th>
+                ${[1,2,3,4,5,6,'7+'].map((d, i) => `<th class="border border-gray-300 p-1 ${i === res.idxD ? 'table-axis-highlight' : ''}">${d}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${TABLE_C.map((row, rIdx) => `
+                <tr>
+                  <td class="border border-gray-300 p-1 font-bold bg-gray-100 ${rIdx === res.idxC ? 'table-axis-highlight' : ''}">${rIdx === 7 ? '8+' : rIdx + 1}</td>
+                  ${row.map((val, cIdx) => `<td class="border border-gray-300 p-1 ${rIdx === res.idxC && cIdx === res.idxD ? 'table-cell-highlight' : ''}">${val}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+      return html;
+    }
+
+    function openMemorial() {
+      const r = computeRula(state.right);
+      const l = computeRula(state.left);
+      const body = document.getElementById('memorialBody');
+
+      body.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border border-amber-300 bg-amber-50/40 rounded-xl p-4 space-y-2 text-xs">
+            <h3 class="font-extrabold text-gray-900 text-sm border-b border-amber-200 pb-1">Lado Direito — Resultado Final: ${r.finalScore} (Nível ${r.actionLevel})</h3>
+            <p><strong>Grupo A (Tabela A):</strong> Braço(${r.upperArmScore}) × Antebraço(${r.lowerArmScore}) × Punho(${r.wristScore}) × Giro(${r.wristTwistScore}) = <strong>${r.postureA}</strong></p>
+            <p><strong>Escore C:</strong> Postural A(${r.postureA}) + Muscular(${r.muscleA}) + Carga(${r.forceA}) = <strong>${r.scoreC}</strong></p>
+            <p><strong>Grupo B (Tabela B):</strong> Pescoço(${r.neckScore}) × Tronco(${r.trunkScore}) × Pernas(${r.legsScore}) = <strong>${r.postureB}</strong></p>
+            <p><strong>Escore D:</strong> Postural B(${r.postureB}) + Muscular(${r.muscleB}) + Carga(${r.forceB}) = <strong>${r.scoreD}</strong></p>
+            <p class="pt-1 text-gray-700"><em>${r.actionDesc}</em></p>
+          </div>
+          <div class="border border-gray-300 bg-gray-50 rounded-xl p-4 space-y-2 text-xs">
+            <h3 class="font-extrabold text-gray-900 text-sm border-b border-gray-200 pb-1">Lado Esquerdo — Resultado Final: ${l.finalScore} (Nível ${l.actionLevel})</h3>
+            <p><strong>Grupo A (Tabela A):</strong> Braço(${l.upperArmScore}) × Antebraço(${l.lowerArmScore}) × Punho(${l.wristScore}) × Giro(${l.wristTwistScore}) = <strong>${l.postureA}</strong></p>
+            <p><strong>Escore C:</strong> Postural A(${l.postureA}) + Muscular(${l.muscleA}) + Carga(${l.forceA}) = <strong>${l.scoreC}</strong></p>
+            <p><strong>Grupo B (Tabela B):</strong> Pescoço(${l.neckScore}) × Tronco(${l.trunkScore}) × Pernas(${l.legsScore}) = <strong>${l.postureB}</strong></p>
+            <p><strong>Escore D:</strong> Postural B(${l.postureB}) + Muscular(${l.muscleB}) + Carga(${l.forceB}) = <strong>${l.scoreD}</strong></p>
+            <p class="pt-1 text-gray-700"><em>${l.actionDesc}</em></p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${buildTableCHtml(r, 'Lado Direito')}
+          ${buildTableCHtml(l, 'Lado Esquerdo')}
+        </div>
+      `;
+      document.getElementById('memorialModal').classList.remove('hidden');
+    }
+
+    /* =======================================================================
+       GERAÇÃO DE RELATÓRIO PARA PDF / IMPRESSÃO (A4)
+       ======================================================================= */
+    function prepareAndPrint() {
+      const worker = document.getElementById('metaWorker').value || 'Não informado';
+      const sector = document.getElementById('metaSector').value || 'Não informado';
+      const dateVal = document.getElementById('metaDate').value || new Date().toISOString().split('T')[0];
+      const notes = document.getElementById('metaNotes').value || '—';
+
+      const r = computeRula(state.right);
+      const l = computeRula(state.left);
+      const worst = r.finalScore >= l.finalScore ? r : l;
+      const worstLabel = r.finalScore === l.finalScore ? 'Simétrico (Direito e Esquerdo)' : (r.finalScore > l.finalScore ? 'Lado Direito' : 'Lado Esquerdo');
+
+      const report = document.getElementById('printReportSection');
+      report.innerHTML = `
+        <div class="border-b-4 border-amber-500 pb-3 mb-4 flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-black text-gray-900">Relatório de Avaliação Ergonômica — Método RULA</h1>
+            <p class="text-xs text-gray-600">Rapid Upper Limb Assessment (McAtamney &amp; Corlett, 1993) • Ferramenta Gratuita — Aulas do Prof. Thiago Moreno</p>
+          </div>
+          <div class="text-right text-xs">
+            <div class="font-bold">Data: ${dateVal}</div>
+            <div class="text-gray-500">@thiagomorenosst</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-4 p-3 bg-gray-50 border border-gray-200 rounded-lg text-xs">
+          <div><strong>Avaliado:</strong> ${worker}</div>
+          <div><strong>Setor / Atividade:</strong> ${sector}</div>
+          <div class="col-span-2"><strong>Observações:</strong> ${notes}</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-5">
+          <div class="border border-gray-300 rounded-lg p-3">
+            <h2 class="text-sm font-extrabold mb-2 border-b pb-1">Lado Direito</h2>
+            <p class="text-xs">Grupo A (Postural): <strong>${r.postureA}</strong> | C: <strong>${r.scoreC}</strong> (Musc: +${r.muscleA}, Carga: +${r.forceA})</p>
+            <p class="text-xs">Grupo B (Postural): <strong>${r.postureB}</strong> | D: <strong>${r.scoreD}</strong> (Musc: +${r.muscleB}, Carga: +${r.forceB})</p>
+            <div class="mt-2 p-2 rounded text-white text-center font-bold" style="background:${r.printColor}">
+              Escore Final: ${r.finalScore} — Nível de Ação ${r.actionLevel} (${r.actionLabel})
+            </div>
+          </div>
+          <div class="border border-gray-300 rounded-lg p-3">
+            <h2 class="text-sm font-extrabold mb-2 border-b pb-1">Lado Esquerdo</h2>
+            <p class="text-xs">Grupo A (Postural): <strong>${l.postureA}</strong> | C: <strong>${l.scoreC}</strong> (Musc: +${l.muscleA}, Carga: +${l.forceA})</p>
+            <p class="text-xs">Grupo B (Postural): <strong>${l.postureB}</strong> | D: <strong>${l.scoreD}</strong> (Musc: +${l.muscleB}, Carga: +${l.forceB})</p>
+            <div class="mt-2 p-2 rounded text-white text-center font-bold" style="background:${l.printColor}">
+              Escore Final: ${l.finalScore} — Nível de Ação ${l.actionLevel} (${l.actionLabel})
+            </div>
+          </div>
+        </div>
+
+        <div class="border-2 border-gray-900 rounded-lg p-3 mb-4">
+          <h3 class="text-xs uppercase font-bold text-gray-500">Síntese de Maior Risco</h3>
+          <p class="text-sm font-extrabold text-gray-900 mt-1">${worstLabel} — Escore ${worst.finalScore} (Nível ${worst.actionLevel}: ${worst.actionLabel})</p>
+          <p class="text-xs text-gray-700 mt-1">${worst.actionDesc}</p>
+        </div>
+
+        <p class="text-[10px] text-gray-500 mt-6">
+          Documento gerado pela Calculadora RULA Didática (Prof. Thiago Moreno — https://github.com/ThiagoArjonaMoreno | https://www.linkedin.com/in/thiagomoreno/ | https://www.instagram.com/thiagomorenosst/).
+        </p>
+      `;
+
+      window.print();
+    }
+
+    /* =======================================================================
+       EVENT LISTENERS E INICIALIZAÇÃO
+       ======================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Data padrão de hoje
+      document.getElementById('metaDate').value = new Date().toISOString().split('T')[0];
+
+      // Abas Direito / Esquerdo
+      document.getElementById('tabRight').addEventListener('click', () => {
+        state.activeSide = 'right';
+        updateUI();
+      });
+      document.getElementById('tabLeft').addEventListener('click', () => {
+        state.activeSide = 'left';
+        updateUI();
+      });
+
+      // Copiar ajustes para o outro lado
+      document.getElementById('btnCopySide').addEventListener('click', () => {
+        const src = state.activeSide;
+        const dst = src === 'right' ? 'left' : 'right';
+        state[dst] = { ...state[src] };
+        updateUI();
+        showToast(`Ajustes copiados do lado ${src === 'right' ? 'Direito' : 'Esquerdo'} para o ${dst === 'right' ? 'Direito' : 'Esquerdo'}!`);
+      });
+
+      // Limpar tudo
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        state.right = defaultSideState();
+        state.left = defaultSideState();
+        document.getElementById('metaWorker').value = '';
+        document.getElementById('metaSector').value = '';
+        document.getElementById('metaNotes').value = '';
+        updateUI();
+        showToast('Avaliação reiniciada.');
+      });
+
+      // Checkboxes e Selects
+      const bindCheckbox = (id, key) => {
+        document.getElementById(id).addEventListener('change', (e) => {
+          state[state.activeSide][key] = e.target.checked;
+          updateUI();
+        });
+      };
+      bindCheckbox('modShoulderRaised', 'shoulderRaised');
+      bindCheckbox('modArmAbducted', 'armAbducted');
+      bindCheckbox('modArmSupported', 'armSupported');
+      bindCheckbox('modMidline', 'midline');
+      bindCheckbox('modWristBent', 'wristBent');
+      bindCheckbox('muscleA', 'muscleA');
+      bindCheckbox('modNeckTwist', 'neckTwist');
+      bindCheckbox('modNeckSide', 'neckSide');
+      bindCheckbox('modTrunkTwist', 'trunkTwist');
+      bindCheckbox('modTrunkSide', 'trunkSide');
+      bindCheckbox('muscleB', 'muscleB');
+
+      document.getElementById('forceA').addEventListener('change', (e) => {
+        state[state.activeSide].forceA = Number(e.target.value);
+        updateUI();
+      });
+      document.getElementById('forceB').addEventListener('change', (e) => {
+        state[state.activeSide].forceB = Number(e.target.value);
+        updateUI();
+      });
+
+      // Memorial e Impressão
+      document.getElementById('btnOpenMemorial').addEventListener('click', openMemorial);
+      document.getElementById('btnCloseMemorial').addEventListener('click', () => {
+        document.getElementById('memorialModal').classList.add('hidden');
+      });
+      document.getElementById('memorialModal').addEventListener('click', (e) => {
+        if (e.target.id === 'memorialModal') {
+          document.getElementById('memorialModal').classList.add('hidden');
+        }
+      });
+      document.getElementById('btnPrintPdf').addEventListener('click', prepareAndPrint);
+
+      updateUI();
+    });
+  </script>
+</body>
+</html>
