@@ -3,7 +3,7 @@
 Aplicação web gratuita, didática e interativa para aplicação do **Método RULA** (*Rapid Upper Limb Assessment*, McAtamney & Corlett, 1993), desenvolvida para apoiar as aulas de Ergonomia e Saúde e Segurança do Trabalho do **Prof. Thiago Moreno**.
 
 Acesse a ferramenta diretamente pelo navegador:
-**[https://thiagoarjonamoreno.github.io/calculadora_RULA/]([https://thiagoarjonamoreno.github.io/calculadora-rula/](https://thiagoarjonamoreno.github.io/calculadora_RULA/))**
+**[https://thiagoarjonamoreno.github.io/calculadora_RULA/]([https://thiagoarjonamoreno.github.io/calculadora_RULA/](https://thiagoarjonamoreno.github.io/calculadora_RULA/))**
 
 ---
 
